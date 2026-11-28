@@ -23,7 +23,8 @@ def redraw(state, grid, buildings_by_id):
     # rebuild the whole map from the state: empty cells, then buildings, then monsters
     for r in range(len(grid)):
         for c in range(len(grid[r])):
-            grid[r][c] = "."  # empty cell
+            if grid[r][c]!= "|": 
+                grid[r][c] = "."  
     for placed in state["buildings"]:  # buildings first
         grid[placed["row"]][placed["col"]] = buildings_by_id[placed["id"]]["symbol"]
     for monster in state["monsters"]:  # monsters on top

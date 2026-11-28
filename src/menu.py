@@ -81,4 +81,4 @@ def menu_in_game(game_running, clear):
         else:
             print("\nOption invalide : choisissez entre 1 et 6.")
             time.sleep(1)
-        break
+        return choix

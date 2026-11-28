@@ -2,9 +2,9 @@
    "map": {
     "width": 21,
     "height": 8,
-    "village_last_column": 5,
-    "wall_column": 6,
-    "monster_start_column": 19
+    "village_last_column": 7,
+    "wall_column": 8,
+    "monster_start_column": 20
   },
   "wall_hp": 300,
   "game_over": {

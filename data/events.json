@@ -85,7 +85,7 @@
     }
   ],
 "endless_waves":{
-      "start_turn": 50,
+      "start_turn": 55,
       "interval": 5,
       "base_count": 4,
       "extra_monster_per_wave": 1,

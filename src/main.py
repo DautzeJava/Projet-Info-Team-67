@@ -2,7 +2,8 @@ import donnees
 import map_game
 import os
 import menu
-
+import game_state
+import turns
 
 def clear():
     os.system("cls" if os.name == "nt" else "clear")
@@ -10,11 +11,12 @@ def clear():
 
 def initialize_game():
     config, buildings, monsters, events, highscore = donnees.load_all()
+    state = game_state.create_state(config)
     game = {"config": config, "buildings": buildings, "monsters": monsters, "events": events, "highscore": highscore}
     grid = map_game.create_map()
     map_game.display_map(grid)
     game_running = True
-    return game_running, grid
+    return game_running, grid,game,state
 
 
 def main():
@@ -24,9 +26,22 @@ def main():
     game_running = False
     while True:
         clear()
-        game_running, grid = menu.menu_init(initialize_game, clear, game_running)
-        while game_running:
+        game_running, grid,game,state = menu.menu_init(initialize_game, clear, game_running)
+        b_by_id = {}
+        for building in game["buildings"]:
+            b_by_id[building["id"]] = building
+        m_by_id = {}
+        for monster in game["monsters"]:
+            m_by_id[monster["id"]] = monster
+        while not game_state.is_game_over(state):
             clear()
             map_game.display_map(grid)
-            menu.menu_in_game(game_running, clear)
+            print("Tour :", state["turn"], "| Mur :", state["wall_hp"])
+            if menu.menu_in_game(game_running, clear) == 4:
+                for message in turns.play_turn(state, grid, game["config"], game["events"], b_by_id, m_by_id):
+                    print(message)
+                input("Press Enter...")
+        print("Loss ! Score :", turns.compute_score(state, game["config"]))
+        input("Press Enter...")
+
 main()

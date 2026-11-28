@@ -60,20 +60,6 @@
       "hp": 10
     },
     {
-      "id": "wall",
-      "name": "Wall",
-      "symbol": "|",
-      "type": "wall",
-      "zone": "wall_column",
-      "price": 10,
-      "production": {},
-      "consumption": {},
-      "max_count": 10,
-      "max_level": 10,
-      "requires": {},
-      "hp": 100
-    },
-    {
       "id": "trap",
       "name": "Trap",
       "symbol": "^",
