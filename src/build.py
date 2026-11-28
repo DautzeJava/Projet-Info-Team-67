@@ -30,3 +30,38 @@ def place_building(state, grid, config, data, row, col):
     )  # remember the building (with its position)
     grid[row][col] = data["symbol"]  # show it on the map
     return True, data["name"] + " built."
+
+def choose_building(b_by_id):
+    """Show the buildings and return the chosen one (or None)."""
+    buildings = list(b_by_id.values())
+    for i in range(len(buildings)):
+        data = buildings[i]
+        print(i + 1, ":", data["name"], data["symbol"], "-", data["price"], "or -", data["zone"])
+    choice = input("Number of the building : ")
+    for i in range(len(buildings)):
+        if choice == str(i + 1):
+            return buildings[i]
+    return None
+
+def ask_position(columns):
+    """Ask for a column and a row, return (row, column) or None."""
+    letter = input("Colonne (exemple j) : ")
+    number = input("Ligne (exemple 3) : ")
+    for row in range(8):
+        if number == str(row + 1):
+            for col in range(len(columns)):
+                if columns[col] == letter:
+                    return row, col
+    return None
+def build_menu(state, grid, config, b_by_id, columns):
+    """Let the player build a building."""
+    print("Gold :", state["resources"]["gold"])
+    data = choose_building(b_by_id)
+    position = ask_position(columns)
+    if data is None or position is None:
+        print("Invalid choice")
+    else:
+        row, col = position
+        result = place_building(state, grid, config, data, row, col)
+        print(result[1])
+    input("Press Enter...")

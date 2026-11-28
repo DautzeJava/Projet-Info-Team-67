@@ -4,6 +4,7 @@ import os
 import menu
 import game_state
 import turns
+import build
 
 def clear():
     os.system("cls" if os.name == "nt" else "clear")
@@ -37,7 +38,10 @@ def main():
             clear()
             map_game.display_map(grid)
             print("Tour :", state["turn"], "| Mur :", state["wall_hp"])
-            if menu.menu_in_game(game_running, clear) == 4:
+            choix = menu.menu_in_game(game_running,clear)
+            if choix == 1:
+                build.build_menu(state,grid,game["config"],b_by_id,map_game.COLS)
+            elif choix == 4:
                 for message in turns.play_turn(state, grid, game["config"], game["events"], b_by_id, m_by_id):
                     print(message)
                 input("Press Enter...")

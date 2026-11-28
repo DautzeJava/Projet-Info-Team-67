@@ -61,8 +61,7 @@ def menu_in_game(game_running, clear):
                 
 
         if choix == 1:
-            print("\nA dev")
-            time.sleep(1)
+            pass
         elif choix == 2:
             print("\nA dev")
             time.sleep(1)
