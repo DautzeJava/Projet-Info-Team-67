@@ -8,10 +8,12 @@ import build
 import random
 
 def clear():
+    """Clear the terminal screen"""
     os.system("cls" if os.name == "nt" else "clear")
 
 
 def initialize_game():
+    """Load the data and create the map and state of a new game"""
     config, buildings, monsters, events, highscore = donnees.load_all()
     state = game_state.create_state(config)
     game = {"config": config, "buildings": buildings, "monsters": monsters, "events": events, "highscore": highscore}
@@ -31,7 +33,7 @@ def ask_seed():
 
 
 def main():
-
+    """Run the main menu and the game loop"""
     print("Il était une fois dans une contrée lointaine")
     input("Entrez quelque chose pour continuer :")
     game_running = False

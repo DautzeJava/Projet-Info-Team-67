@@ -1,6 +1,7 @@
 COLS = ["a", "b", "c", "d", "e", "f", "g", "h", "|", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t"]
 
 def create_map():
+    """Return a new empty map as a list of lists, with the wall"""
     return [
         ['.', '.', '.', '.', '.', '.', '.', '.', '|', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.'],
         ['.', '.', '.', '.', '.', '.', '.', '.', '|', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.'],
@@ -13,6 +14,7 @@ def create_map():
     ]
 
 def display_map(grid):
+    """Print the map with column letters and row numbers"""
     sep_ligne = " " * 36 + "|"
     print("    " + "   ".join(COLS))
     print(sep_ligne)
@@ -22,14 +24,3 @@ def display_map(grid):
         print(numero, " ", ligne)
         print(sep_ligne)
 
-def update_map(grid, row_idx, col_idx, objet):
-    if not (0 <= row_idx < len(grid)) or not (0 <= col_idx < len(grid[0])):
-        print("Coordonnées hors de la carte.")
-        return False
-    if grid[row_idx][col_idx] != ".":
-        print(f"Case déjà occupée par '{grid[row_idx][col_idx]}'.")
-        return False
-
-    grid[row_idx][col_idx] = objet
-    display_map(grid)
-    return True

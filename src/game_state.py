@@ -1,4 +1,5 @@
 def create_state(config):  # build the starting state of a new game
+    """Return the starting state of a new game"""
     return {
         "wall_hp": config["wall_hp"],  # current health of the wall
         "resources": dict(config["start_resources"]),  # copy, so config is never changed
@@ -10,9 +11,11 @@ def create_state(config):  # build the starting state of a new game
     }
 
 def is_game_over(state):  # the game ends when the wall falls
+    """Return True if the wall has fallen"""
     return state["wall_hp"] <= 0
 
 def apply_income(state, config, buildings_by_id):  # called at the end of every turn
+    """Add the income and apply building production/consumption"""
     for r in state["resources"]:  # basic income (gold, mana, diamonds)
         state["resources"][r] += config["income_per_turn"][r]
     for placed in state["buildings"]:  # then every placed building

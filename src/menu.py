@@ -2,6 +2,7 @@ import time
 
 
 def menu_init(initialize_game, clear, game_running=False):
+    """Show the main menu and start a new game when chosen"""
     while True:
         clear()
         print("\nMenu des options :")
@@ -36,6 +37,7 @@ def menu_init(initialize_game, clear, game_running=False):
 
 
 def menu_in_game(game_running, clear):
+    """Show the in game menu and return the chosen option"""
     while game_running:
         print("\nMenu des options :")
         options = [
