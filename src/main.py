@@ -4,6 +4,7 @@ import os
 import menu
 import game_state
 import turns
+import time
 import build
 import random
 
@@ -34,7 +35,17 @@ def ask_seed():
 
 def main():
     """Run the main menu and the game loop"""
-    print("Il était une fois dans une contrée lointaine")
+    texte = "An 967. Aux confins des terres connues, un seul village résiste encore et toujours à l'envahisseur." \
+    "\nAlors que le reste du royaume a succombé aux hordes de gobelins, d'orcs et de mages noirs," \
+    "\nvos habitants tiennent bon derrière leur unique rempart. Ici, pas de potion magique, mais de l'huile de coude," \
+    "\ndes mines d'or et de diamants, et des pompes à mana alimentant vos tours d'archers et de mages." \
+    "\nTant que le Mur tiendra, le village vivra. À vous de commander la défense.\n"
+
+    for lettre in texte:
+        print(lettre, end="", flush=True)
+        time.sleep(0.04)
+    time.sleep(2)
+
     input("Entrez quelque chose pour continuer :")
     game_running = False
     while True:
