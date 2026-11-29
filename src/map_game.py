@@ -13,14 +13,17 @@ def create_map():
         ['.', '.', '.', '.', '.', '.', '.', '.', '|', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.'],
     ]
 
-def display_map(grid):
-    """Print the map with column letters and row numbers"""
+def display_map(grid, info=[]):
+    """Print the map, with the information on its right."""
     sep_ligne = " " * 36 + "|"
-    print("    " + "   ".join(COLS))
-    print(sep_ligne)
+    lines = ["    " + "   ".join(COLS), sep_ligne]
     for i in range(len(grid)):
-        numero = i + 1
-        ligne = "   ".join(grid[i])
-        print(numero, " ", ligne)
-        print(sep_ligne)
+        lines.append(str(i + 1) + "   " + "   ".join(grid[i]))
+        lines.append(sep_ligne)
+    for i in range(len(lines)):
+        if i < len(info):
+            spaces = " " * (90 - len(lines[i]))
+            print(lines[i] + spaces + info[i])
+        else:
+            print(lines[i])
 

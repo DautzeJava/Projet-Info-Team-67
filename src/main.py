@@ -49,13 +49,27 @@ def main():
         seed = ask_seed()
         while not game_state.is_game_over(state):
             clear()
-            map_game.display_map(grid)
-            print("Tour :", state["turn"], "| Mur :", state["wall_hp"],"| Seed :", seed)
             resources = state["resources"]
-            print("Gold:",resources["gold"],"| Mana:",resources["mana"],"| Diamonds:",resources["diamonds"])
-            print("Village:$ Gold Mine|* Diamond Mine | & Mana Pump")
-            print("Defense:A Archer Tower | T Mage Tower | ^ Trap")
-            print("Monsters:g Goblin | o Orc | m Dark Mage | e Elf (capital letter= boss)")
+            info = [
+                "Tour : " + str(state["turn"]),
+                "Mur : " + str(state["wall_hp"]),
+                "Seed : " + str(seed),
+                "",
+                "Gold : " + str(resources["gold"]),
+                "Mana : " + str(resources["mana"]),
+                "Diamonds : " + str(resources["diamonds"]),
+                "",
+                "$ Gold Mine",
+                "* Diamond Mine",
+                "& Mana Pump",
+                "A Archer Tower",
+                "T Mage Tower",
+                "^ Trap",
+                "g Goblin  o Orc",
+                "m Dark Mage  e Elf",
+                "Capital = boss",
+            ]
+            map_game.display_map(grid, info)
             choix = menu.menu_in_game(game_running,clear)
             if choix == 1:
                 build.build_menu(state,grid,game["config"],b_by_id,map_game.COLS)

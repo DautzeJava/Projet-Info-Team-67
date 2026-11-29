@@ -1,4 +1,5 @@
 def zone_of(column, config):  # which zone a column belongs to
+    """Return the zone of a column: 'village', 'wall_column' or 'monster_zone'"""
     if column <= config["map"]["village_last_column"]:  # left side of the map
         return "village"
     if column == config["map"]["wall_column"]:  # the wall column
@@ -6,6 +7,7 @@ def zone_of(column, config):  # which zone a column belongs to
     return "monster_zone"  # everything to the right of the wall
 
 def count_built(state, building_id):  # how many of this building already exist
+    """Return the number of buildings of this type already built."""
     total = 0
     for placed in state["buildings"]:
         if placed["id"] == building_id:
@@ -13,6 +15,7 @@ def count_built(state, building_id):  # how many of this building already exist
     return total
 
 def place_building(state, grid, config, data, row, col):
+    """Try to place a building on the map. Return (True, message) if built, or (False, reason) if refused."""
     # returns (True, message) if built, or (False, reason) if refused
     if row < 0 or row >= len(grid) or col < 0 or col >= len(grid[0]):
         return False, "Position outside the map."  # row/col must exist on the map
@@ -22,9 +25,10 @@ def place_building(state, grid, config, data, row, col):
         return False, "This cell is already used."
     if count_built(state, data["id"]) >= data["max_count"]:
         return False, "You reached the maximum number of " + data["name"] + "."
-    if state["resources"]["gold"] < data["price"]:
-        return False, "Not enough gold."
-    state["resources"]["gold"] -= data["price"]  # pay
+    resource = data["price_resource"]
+    if state["resources"][resource] < data["price"]:
+        return False, "Not enough " + resource + "."
+    state["resources"][resource] -= data["price"]  # pay
     state["buildings"].append(
         {"id": data["id"], "level": 1,"bonus":1, "hp": data["hp"], "row": row, "col": col}
     )  # remember the building (with its position)
@@ -36,7 +40,7 @@ def choose_building(b_by_id):
     buildings = list(b_by_id.values())
     for i in range(len(buildings)):
         data = buildings[i]
-        print(i + 1, ":", data["name"], data["symbol"], "-", data["price"], "or -", data["zone"])
+        print(i + 1, ":", data["name"], data["symbol"], "-", data["price"], data["price_resource"],"-", data["zone"])
     choice = input("Number of the building : ")
     for i in range(len(buildings)):
         if choice == str(i + 1):
@@ -79,10 +83,10 @@ def upgrade_building(state, config, data, placed):
     cost = int(data["price"] * config["upgrade"]["cost_multiplier"] ** placed["level"])
     if placed["level"] >= data["max_level"]:
         print("Maximum level reached.")
-    elif state["resources"]["gold"] < cost:
-        print("Not enough gold. Cost :", cost)
+    elif state["resources"][data["price_resource"]] < cost:
+        print("Not enough", data["price_resource"], "- Cost :", cost)
     else:
-        state["resources"]["gold"] -= cost
+        state["resources"][data["price_resource"]] -= cost
         placed["level"] += 1
         placed["bonus"] *= config["upgrade"]["bonus_multiplier"]
         print(data["name"], "is now level", placed["level"], "- Cost :", cost)
@@ -90,11 +94,11 @@ def upgrade_building(state, config, data, placed):
 def sell_building(state, grid, config, data, placed):
     """Remove a building and give back part of its price."""
     refund = int(data["price"] * config["sell_refund_ratio"])
-    state["resources"]["gold"] += refund
+    state["resources"][data["price_resource"]] += refund
     state["buildings"].remove(placed)
     if grid[placed["row"]][placed["col"]] == data["symbol"]:
         grid[placed["row"]][placed["col"]] = "."
-    print(data["name"], "sold for", refund, "gold.")
+    print(data["name"], "sold for", refund, data["price_resource"] + ".")
 
 def manage_menu(state, grid, config, b_by_id, columns, choix):
     """Upgrade (choice 2) or sell (choice 3) the building on a cell."""

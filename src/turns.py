@@ -3,13 +3,13 @@ import combat  # monsters, traps and towers
 import game_state  # state of the game
 
 def spawn_monsters_of_wave(state, config, m_by_id, monster_ids, rng, hp_multiplier=1):
-    # create one monster for every id in the list, each on a random row
+    """Create one monster for every id in the list, each on a random row"""
     for monster_id in monster_ids:
         row = rng.randint(0, config["map"]["height"] - 1)  # random row
         combat.spawn_monster(state, config, m_by_id[monster_id], row, hp_multiplier)
 
 def spawn_wave(state, config, events, m_by_id, turn, rng=random):
-    # create the monsters that must appear on this turn (scheduled + endless waves)
+    """Create the monsters that must appear on this turn (scheduled + endless waves)"""
     for wave in events["waves"]:  # scheduled waves
         if wave["turn"] == turn:
             ids = []
@@ -28,7 +28,7 @@ def spawn_wave(state, config, events, m_by_id, turn, rng=random):
         spawn_monsters_of_wave(state, config, m_by_id, ids, rng, multiplier)
 
 def apply_random_events(state, events, rng=random):
-    # each random event happens with its own probability; returns the messages to show
+    """Each random event happens with its own probability; returns the messages to show"""
     messages = []
     for ev in events["random_events"]:
         if rng.random() < ev["probability"]:  # did it happen?
@@ -42,7 +42,7 @@ def apply_random_events(state, events, rng=random):
     return messages
 
 def compute_score(state, config):
-    # score = turns survived, monsters killed and bosses killed (values from config.json)
+    """Compute the score based on turns survived, monsters killed, and bosses killed (values from config.json)"""
     s = config["score"]
     turns_survived = state["turn"] - 1  # turn 1 means nothing survived yet
     return (turns_survived * s["per_turn_survived"]
@@ -50,7 +50,7 @@ def compute_score(state, config):
             + state["boss_kills"] * s["per_boss_killed"])
 
 def play_turn(state, grid, config, events, b_by_id, m_by_id, rng=random):
-    # everything that happens after the player ends the turn; returns the messages
+    """Execute one full turn; returns the messages"""
     messages = apply_random_events(state, events, rng)  # 1. random events
     damage = combat.monsters_turn(state, grid, config, b_by_id)  # 2. monsters move, traps, towers, wall
     if damage > 0:
