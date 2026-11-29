@@ -63,7 +63,9 @@ def main():
                 for message in turns.play_turn(state, grid, game["config"], game["events"], b_by_id, m_by_id):
                     print(message)
                 input("Press Enter...")
-        print("Loss ! Score :", turns.compute_score(state, game["config"]),"| Seed :", seed)
+            elif choix == 5:
+                break
+        print("Game over ! Score :", turns.compute_score(state, game["config"]),"| Seed :", seed)
         input("Press Enter...")
 
 main()

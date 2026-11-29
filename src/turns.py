@@ -52,11 +52,17 @@ def compute_score(state, config):
 def play_turn(state, grid, config, events, b_by_id, m_by_id, rng=random):
     # everything that happens after the player ends the turn; returns the messages
     messages = apply_random_events(state, events, rng)  # 1. random events
-    combat.monsters_turn(state, grid, config, b_by_id)  # 2. monsters move, traps, towers, wall
+    damage = combat.monsters_turn(state, grid, config, b_by_id)  # 2. monsters move, traps, towers, wall
+    if damage > 0:
+        messages.append("The wall took " + str(damage) + " HP")
     if game_state.is_game_over(state):  # the wall fell: stop here
         return messages
     spawn_wave(state, config, events, m_by_id, state["turn"], rng)  # 3. new monsters appear
+    before=dict(state["resources"])
     game_state.apply_income(state, config, b_by_id)  # 4. resources
+    for r in state["resources"]:
+        gain=state["resources"][r]-before[r]
+        messages.append("Production " + r + " : " + str(gain))
     combat.redraw(state, grid, b_by_id)  # 5. update the map
     state["turn"] += 1  # 6. next turn
     return messages

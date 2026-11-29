@@ -7,17 +7,17 @@ def menu_init(initialize_game, clear, game_running=False):
         print("\nMenu des options :")
         options = [
             "1 : Commencer une partie",
-            "2 : Charger la dernière partie",
-            "3 : Crédits",
-            "4 : Quitter le jeu",
+            "2 : Crédits",
+            "3 : Quitter le jeu",
         ]
+        
         for option in options:
             print(option)
 
         try:
             choix = int(input("Entrez l'option choisie : "))
         except ValueError:
-            print("\nVeuillez entrer un chiffre valide (1 à 4).")
+            print("\nVeuillez entrer un chiffre valide (1 à 3).")
             time.sleep(1)
             continue
 
@@ -25,16 +25,13 @@ def menu_init(initialize_game, clear, game_running=False):
             clear()
             return initialize_game()
         elif choix == 2:
-            print("\nA dev")
-            time.sleep(1)
-        elif choix == 3:
             print("\nEquipe 67 : Félix Pastor et David Stefan Raducan")
             input("\nAppuyez sur Entrée pour revenir au menu...")
-        elif choix == 4:
+        elif choix == 3:
             clear()
             exit()
         else:
-            print("\nOption invalide : choisissez entre 1 et 4.")
+            print("\nOption invalide : choisissez entre 1 et 3.")
             time.sleep(1)
 
 
@@ -46,8 +43,7 @@ def menu_in_game(game_running, clear):
             "2 : Ameliorer un bâtiment",
             "3 : Vendre un bâtiment",
             "4 : Terminer le tour",
-            "5 : Sauvgarder et quitter",
-            "6 : Quitter le jeu le jeu sans enregistrer",
+            "5 : Abandonner la partie",
         ]
         for option in options:
             print(option)
@@ -55,7 +51,7 @@ def menu_in_game(game_running, clear):
         try:
             choix = int(input("Entrez l'option choisie : "))
         except ValueError:
-            print("\nVeuillez entrer un chiffre valide (1 à 6).")
+            print("\nVeuillez entrer un chiffre valide (1 à 5).")
             time.sleep(1)
             continue
                 
@@ -70,12 +66,8 @@ def menu_in_game(game_running, clear):
             print(f"\n vous passez au prochaine tour (tour [a modif])")
             time.sleep(1)
         elif choix == 5:
-            clear()
-            exit()
-        elif choix == 6:
-            clear()
-            exit()
+            pass
         else:
-            print("\nOption invalide : choisissez entre 1 et 6.")
+            print("\nOption invalide : choisissez entre 1 et 5.")
             time.sleep(1)
         return choix
