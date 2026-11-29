@@ -18,6 +18,6 @@ def apply_income(state, config, buildings_by_id):  # called at the end of every 
     for placed in state["buildings"]:  # then every placed building
         data = buildings_by_id[placed["id"]]  # its data from buildings.json
         for r, amount in data["production"].items():  # what it produces
-            state["resources"][r] += amount
+            state["resources"][r] += int(amount * placed["bonus"])
         for r, amount in data["consumption"].items():  # what it consumes
             state["resources"][r] -= amount

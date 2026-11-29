@@ -26,7 +26,7 @@ def place_building(state, grid, config, data, row, col):
         return False, "Not enough gold."
     state["resources"]["gold"] -= data["price"]  # pay
     state["buildings"].append(
-        {"id": data["id"], "level": 1, "hp": data["hp"], "row": row, "col": col}
+        {"id": data["id"], "level": 1,"bonus":1, "hp": data["hp"], "row": row, "col": col}
     )  # remember the building (with its position)
     grid[row][col] = data["symbol"]  # show it on the map
     return True, data["name"] + " built."
@@ -53,6 +53,7 @@ def ask_position(columns):
                 if columns[col] == letter:
                     return row, col
     return None
+
 def build_menu(state, grid, config, b_by_id, columns):
     """Let the player build a building."""
     print("Gold :", state["resources"]["gold"])
@@ -64,4 +65,50 @@ def build_menu(state, grid, config, b_by_id, columns):
         row, col = position
         result = place_building(state, grid, config, data, row, col)
         print(result[1])
+    input("Press Enter...")
+
+def find_building(state, row, col):
+    """Return the building placed on this cell, or None."""
+    for placed in state["buildings"]:
+        if placed["row"] == row and placed["col"] == col:
+            return placed
+    return None
+
+def upgrade_building(state, config, data, placed):
+    """Upgrade a building if possible. The cost grows with the level."""
+    cost = int(data["price"] * config["upgrade"]["cost_multiplier"] ** placed["level"])
+    if placed["level"] >= data["max_level"]:
+        print("Maximum level reached.")
+    elif state["resources"]["gold"] < cost:
+        print("Not enough gold. Cost :", cost)
+    else:
+        state["resources"]["gold"] -= cost
+        placed["level"] += 1
+        placed["bonus"] *= config["upgrade"]["bonus_multiplier"]
+        print(data["name"], "is now level", placed["level"], "- Cost :", cost)
+
+def sell_building(state, grid, config, data, placed):
+    """Remove a building and give back part of its price."""
+    refund = int(data["price"] * config["sell_refund_ratio"])
+    state["resources"]["gold"] += refund
+    state["buildings"].remove(placed)
+    if grid[placed["row"]][placed["col"]] == data["symbol"]:
+        grid[placed["row"]][placed["col"]] = "."
+    print(data["name"], "sold for", refund, "gold.")
+
+def manage_menu(state, grid, config, b_by_id, columns, choix):
+    """Upgrade (choice 2) or sell (choice 3) the building on a cell."""
+    position = ask_position(columns)
+    if position is None:
+        print("Invalid cell.")
+    else:
+        placed = find_building(state, position[0], position[1])
+        if placed is None:
+            print("No building here.")
+        else:
+            data = b_by_id[placed["id"]]
+            if choix == 2:
+                upgrade_building(state, config, data, placed)
+            else:
+                sell_building(state, grid, config, data, placed)
     input("Press Enter...")

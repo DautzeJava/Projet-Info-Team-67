@@ -42,9 +42,9 @@ def menu_in_game(game_running, clear):
     while game_running:
         print("\nMenu des options :")
         options = [
-            "1 : Construire/Détruire un bâtiment",
-            "2 : Récolter une ressource",
-            "3 : Informations",
+            "1 : Construire un bâtiment",
+            "2 : Ameliorer un bâtiment",
+            "3 : Vendre un bâtiment",
             "4 : Terminer le tour",
             "5 : Sauvgarder et quitter",
             "6 : Quitter le jeu le jeu sans enregistrer",
@@ -63,11 +63,9 @@ def menu_in_game(game_running, clear):
         if choix == 1:
             pass
         elif choix == 2:
-            print("\nA dev")
-            time.sleep(1)
+            pass
         elif choix == 3:
-            print("\nA dev")
-            time.sleep(1)
+            pass
         elif choix == 4:
             print(f"\n vous passez au prochaine tour (tour [a modif])")
             time.sleep(1)

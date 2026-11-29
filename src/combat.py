@@ -45,7 +45,7 @@ def trigger_traps(state, monster, old_col, buildings_by_id):
         for placed in state["buildings"]:
             data = buildings_by_id[placed["id"]]
             if data["type"] == "trap" and placed["row"] == monster["row"] and placed["col"] == col:
-                take_damage(monster, data["damage"])  # the trap hits
+                take_damage(monster, int(data["damage"]* placed["bonus"]))  # the trap hits
                 used.append(placed)
     for placed in used:  # a trap works only once
         state["buildings"].remove(placed)
@@ -66,7 +66,7 @@ def towers_shoot(state, buildings_by_id):
                 target = monster
                 best = distance
         if target is not None:
-            take_damage(target, data["damage"])
+            take_damage(target, int(data["damage"]* placed["bonus"]))
 
 def monsters_attack_wall(state, config):
     # monsters standing next to the wall hit it; returns the total damage dealt

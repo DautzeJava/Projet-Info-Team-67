@@ -57,6 +57,8 @@ def main():
             choix = menu.menu_in_game(game_running,clear)
             if choix == 1:
                 build.build_menu(state,grid,game["config"],b_by_id,map_game.COLS)
+            elif choix == 2 or  choix ==3:
+                build.manage_menu(state,grid,game["config"],b_by_id,map_game.COLS,choix)
             elif choix == 4:
                 for message in turns.play_turn(state, grid, game["config"], game["events"], b_by_id, m_by_id):
                     print(message)
