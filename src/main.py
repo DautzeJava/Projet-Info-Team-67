@@ -7,21 +7,13 @@ import turns
 import time
 import build
 import random
+import combat
+
 
 def clear():
     """Clear the terminal screen"""
     os.system("cls" if os.name == "nt" else "clear")
 
-
-def initialize_game():
-    """Load the data and create the map and state of a new game"""
-    config, buildings, monsters, events, highscore = donnees.load_all()
-    state = game_state.create_state(config)
-    game = {"config": config, "buildings": buildings, "monsters": monsters, "events": events, "highscore": highscore}
-    grid = map_game.create_map()
-    map_game.display_map(grid)
-    game_running = True
-    return game_running, grid,game,state
 
 def ask_seed():
     """Ask for a seed; an empty answer means a random game."""
@@ -33,13 +25,55 @@ def ask_seed():
     return seed
 
 
+def initialize_game(load_saved=False):
+    """Load the data and create or restore the map and state"""
+    config, buildings, monsters, events, highscore = donnees.load_all()
+    game = {
+        "config": config,
+        "buildings": buildings,
+        "monsters": monsters,
+        "events": events,
+        "highscore": highscore,
+    }
+    grid = map_game.create_map()
+
+    b_by_id = {}
+    for building in game["buildings"]:
+        b_by_id[building["id"]] = building
+
+    m_by_id = {}
+    for monster in game["monsters"]:
+        m_by_id[monster["id"]] = monster
+
+    if load_saved:
+        saved_data = donnees.load_save()
+        if saved_data is not None:
+            state = saved_data["state"]
+            seed = saved_data["seed"]
+            if seed == "":
+                random.seed()
+            else:
+                random.seed(seed)
+            combat.redraw(state, grid, b_by_id)
+            return True, grid, game, state, b_by_id, m_by_id, seed
+        else:
+            print("Aucune sauvegarde trouvée. Lancement d'une nouvelle partie...")
+            time.sleep(1.5)
+
+    state = game_state.create_state(config)
+    seed = ask_seed()
+    return True, grid, game, state, b_by_id, m_by_id, seed
+
+
 def main():
     """Run the main menu and the game loop"""
-    texte = "An 967. Aux confins des terres connues, un seul village résiste encore et toujours à l'envahisseur." \
-    "\nAlors que le reste du royaume a succombé aux hordes de gobelins, d'orcs et de mages noirs," \
-    "\nvos habitants tiennent bon derrière leur unique rempart. Ici, pas de potion magique, mais de l'huile de coude," \
-    "\ndes mines d'or et de diamants, et des pompes à mana alimentant vos tours d'archers et de mages." \
-    "\nTant que le Mur tiendra, le village vivra. À vous de commander la défense.\n"
+    texte = (
+        "An 967. Aux confins des terres connues, un seul village résiste encore et toujours à l'envahisseur."
+        "\nAlors que le reste du royaume a succombé aux hordes de gobelins, d'orcs et de mages noirs,"
+        "\nvos habitants tiennent bon derrière leur unique rempart. Ici, pas de potion magique, mais de l'huile de coude,"
+        "\ndes mines d'or et de diamants, et des pompes à mana alimentant vos tours d'archers et de mages."
+        "\nTant que le Mur tiendra, le village vivra. À vous de commander la défense.\n"
+    )
 
     for lettre in texte:
         print(lettre, end="", flush=True)
@@ -48,16 +82,13 @@ def main():
 
     input("Entrez quelque chose pour continuer :")
     game_running = False
+
     while True:
         clear()
-        game_running, grid,game,state = menu.menu_init(initialize_game, clear, game_running)
-        b_by_id = {}
-        for building in game["buildings"]:
-            b_by_id[building["id"]] = building
-        m_by_id = {}
-        for monster in game["monsters"]:
-            m_by_id[monster["id"]] = monster
-        seed = ask_seed()
+        game_running, grid, game, state, b_by_id, m_by_id, seed = menu.menu_init(
+            initialize_game, clear, game_running
+        )
+
         while not game_state.is_game_over(state):
             clear()
             resources = state["resources"]
@@ -81,18 +112,34 @@ def main():
                 "Capital = boss",
             ]
             map_game.display_map(grid, info)
-            choix = menu.menu_in_game(game_running,clear)
+            choix = menu.menu_in_game(game_running, clear)
+
             if choix == 1:
-                build.build_menu(state,grid,game["config"],b_by_id,map_game.COLS)
-            elif choix == 2 or  choix ==3:
-                build.manage_menu(state,grid,game["config"],b_by_id,map_game.COLS,choix)
+                build.build_menu(state, grid, game["config"], b_by_id, map_game.COLS)
+            elif choix == 2 or choix == 3:
+                build.manage_menu(state, grid, game["config"], b_by_id, map_game.COLS, choix)
             elif choix == 4:
-                for message in turns.play_turn(state, grid, game["config"], game["events"], b_by_id, m_by_id):
+                for message in turns.play_turn(
+                    state, grid, game["config"], game["events"], b_by_id, m_by_id
+                ):
                     print(message)
                 input("Press Enter...")
             elif choix == 5:
+                donnees.save_game(state, seed)
+                print("Partie sauvegardée !")
+                input("Appuyez sur Entrée pour continuer...")
+            elif choix == 6:
                 break
-        print("Game over ! Score :", turns.compute_score(state, game["config"]),"| Seed :", seed)
-        input("Press Enter...")
+
+        if game_state.is_game_over(state):
+            print(
+                "Game over ! Score :",
+                turns.compute_score(state, game["config"]),
+                "| Seed :",
+                seed,
+            )
+            donnees.delete_save()
+            input("Press Enter...")
+
 
 main()

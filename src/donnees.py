@@ -1,4 +1,7 @@
 import json
+import os
+
+SAVE_PATH = "data/save.json"
 
 def load_json(path, default=None):
     """Read a JSON file and return it s content, or a default value if the file is empty."""
@@ -17,3 +20,29 @@ def load_all():
     highscore = load_json("data/highscore.json", [])
     monsters = load_json("data/monsters.json", {})["monsters"]
     return config, buildings, monsters, events, highscore
+
+# ... (garder load_json et load_all existants)
+
+def save_game(state, seed):
+    """Sauvegarde l'état de la partie et la seed dans un fichier JSON."""
+    data = {
+        "seed": seed,
+        "state": state
+    }
+    with open(SAVE_PATH, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)
+
+def load_save():
+    """Charge la sauvegarde si elle existe, sinon retourne None."""
+    if not os.path.exists(SAVE_PATH):
+        return None
+    with open(SAVE_PATH, "r", encoding="utf-8") as f:
+        content = f.read().strip()
+        if not content:
+            return None
+        return json.loads(content)
+
+def delete_save():
+    """Supprime la sauvegarde (utile lors d'un Game Over)."""
+    if os.path.exists(SAVE_PATH):
+        os.remove(SAVE_PATH)

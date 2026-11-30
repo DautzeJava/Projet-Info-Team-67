@@ -1,0 +1,33 @@
+{
+    "seed": "3131",
+    "state": {
+        "wall_hp": 300,
+        "resources": {
+            "gold": 180,
+            "mana": 50,
+            "diamonds": 5
+        },
+        "turn": 1,
+        "buildings": [
+            {
+                "id": "gold_mine",
+                "level": 1,
+                "bonus": 1,
+                "hp": 30,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "id": "diamond_mine",
+                "level": 1,
+                "bonus": 1,
+                "hp": 30,
+                "row": 1,
+                "col": 1
+            }
+        ],
+        "monsters": [],
+        "kills": 0,
+        "boss_kills": 0
+    }
+}
