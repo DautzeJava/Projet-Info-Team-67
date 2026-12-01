@@ -1,5 +1,4 @@
 import donnees
-import build
 
 def spawn_monster(state, config, data, row, hp_multiplier=1):
     """Create a monster at the right edge of the map and add it to the game"""
@@ -30,11 +29,15 @@ def redraw(state, grid, buildings_by_id):
         for c in range(len(grid[r])):
             if grid[r][c] != "|": 
                 grid[r][c] = "."  
+
     for placed in state["buildings"]:
         data = buildings_by_id[placed["id"]]
-        max_hp = data.get("hp", placed["hp"])
-        couleur = get_hp_color(placed["hp"], max_hp)
-        grid[placed["row"]][placed["col"]] = f"{couleur}{data['symbol']}{donnees.COULEURS['reset']}"
+        if data["type"] == "defense":
+            max_hp = data.get("hp", placed["hp"])
+            couleur = get_hp_color(placed["hp"], max_hp)
+            grid[placed["row"]][placed["col"]] = f"{couleur}{data['symbol']}{donnees.COULEURS['reset']}"
+        else:
+            grid[placed["row"]][placed["col"]] = data["symbol"]
 
     for monster in state["monsters"]:
         max_hp = monster.get("max_hp", monster["hp"])
