@@ -1,6 +1,16 @@
 import json
 import os
 
+
+COULEURS = {
+    "rouge": "\033[91m",
+    "vert": "\033[92m",
+    "jaune": "\033[93m",
+    "bleu": "\033[94m",
+    "cyan": "\033[96m",
+    "reset": "\033[0m"
+}
+
 SAVE_PATH = "data/save.json"
 
 def load_json(path, default=None):

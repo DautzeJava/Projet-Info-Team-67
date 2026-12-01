@@ -1,3 +1,5 @@
+import donnees
+
 def spawn_monster(state, config, data, row, hp_multiplier=1):
     """Create a monster at the right edge of the map and add it to the game"""
     monster = {
@@ -7,6 +9,7 @@ def spawn_monster(state, config, data, row, hp_multiplier=1):
         "is_boss": data["is_boss"],  # True for bosses
         "special": data["special"],  # special ability (for example "ignores_traps")
         "hp": int(data["hp"] * hp_multiplier),  # health (stronger in endless waves)
+        "max_hp": int(data["hp"] * hp_multiplier),  # max health (for color display)
         "displacement": data["displacement"],  # cells moved per turn
         "damage": data["damage"],  # damage dealt to the wall each turn
         "reward": data["reward"],  # resources given when it dies
@@ -24,12 +27,14 @@ def redraw(state, grid, buildings_by_id):
     """Rebuild the whole map from the state: empty cells, then buildings, then monsters"""
     for r in range(len(grid)):
         for c in range(len(grid[r])):
-            if grid[r][c]!= "|": 
+            if grid[r][c] != "|": 
                 grid[r][c] = "."  
-    for placed in state["buildings"]:  # buildings first
+    for placed in state["buildings"]:
         grid[placed["row"]][placed["col"]] = buildings_by_id[placed["id"]]["symbol"]
-    for monster in state["monsters"]:  # monsters on top
-        grid[monster["row"]][monster["col"]] = monster["symbol"]
+    for monster in state["monsters"]:
+        max_hp = monster.get("max_hp", monster["hp"])
+        couleur = get_hp_color(monster["hp"], max_hp)
+        grid[monster["row"]][monster["col"]] = f"{couleur}{monster['symbol']}{donnees.COULEURS['reset']}"
 
 def move_monsters(state, config):
     """Every monster advances toward the wall, but stops next to it"""
@@ -105,3 +110,17 @@ def monsters_turn(state, grid, config, buildings_by_id):
     damage = monsters_attack_wall(state, config)
     redraw(state, grid, buildings_by_id)
     return damage
+
+def get_hp_color(hp, max_hp):
+    """Retourne un code couleur ANSI dégradé du vert (100% PV) au rouge (0% PV)."""
+    if max_hp <= 0:
+        return donnees.COULEURS["rouge"]
+    ratio = max(0.0, min(1.0, hp / max_hp))
+    # Dégradé fluide RGB : à 100% -> (0, 255, 0) vert | à 50% -> (255, 255, 0) jaune | à 0% -> (255, 0, 0) rouge
+    if ratio > 0.5:
+        r = int(255 * (1 - ratio) * 2)
+        g = 255
+    else:
+        r = 255
+        g = int(255 * ratio * 2)
+    return f"\033[38;2;{r};{g};0m"
