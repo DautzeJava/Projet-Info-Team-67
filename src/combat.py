@@ -126,8 +126,8 @@ def collect_dead(state):
 
 def monsters_turn(state, grid, config, buildings_by_id):
     """Execute one full turn: move, traps, towers shoot, remove the dead, wall & buildings attack, redraw"""
-    old_cols = [m["col"] for m in state["monsters"]]
     move_monsters(state, config, buildings_by_id)
+    old_cols = [m["col"] for m in state["monsters"]]
     for monster, old_col in zip(state["monsters"], old_cols):
         trigger_traps(state, monster, old_col, buildings_by_id)
     towers_shoot(state, buildings_by_id)

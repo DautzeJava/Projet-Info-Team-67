@@ -116,7 +116,7 @@ def main():
                 "Capital = boss",
             ]
             map_game.display_map(grid, info)
-            choix = menu.menu_in_game(game_running, clear)
+            choix = menu.menu_in_game(game_running, clear, state["turn"])
 
             if choix == 1:
                 build.build_menu(state, grid, game["config"], b_by_id, map_game.COLS)

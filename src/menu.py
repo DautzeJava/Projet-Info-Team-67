@@ -1,5 +1,5 @@
 import time
-
+import turns
 
 def menu_init(initialize_game, clear, game_running=False):
     """Show the main menu and start or load a game"""
@@ -39,7 +39,7 @@ def menu_init(initialize_game, clear, game_running=False):
             time.sleep(1)
 
 
-def menu_in_game(game_running, clear):
+def menu_in_game(game_running, clear, turn):
     """Show the in game menu and return the chosen option"""
     while game_running:
         print("\nMenu des options :")
@@ -68,7 +68,7 @@ def menu_in_game(game_running, clear):
         elif choix == 3:
             pass
         elif choix == 4:
-            print(f"\n vous passez au prochaine tour (tour [a modif])")
+            print(f"\n vous passez au prochaine tour (tour {turn + 1})...")
             time.sleep(1)
         elif choix == 5:
             pass
