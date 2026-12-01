@@ -1,4 +1,5 @@
 import donnees
+import build
 
 def spawn_monster(state, config, data, row, hp_multiplier=1):
     """Create a monster at the right edge of the map and add it to the game"""
@@ -30,17 +31,29 @@ def redraw(state, grid, buildings_by_id):
             if grid[r][c] != "|": 
                 grid[r][c] = "."  
     for placed in state["buildings"]:
-        grid[placed["row"]][placed["col"]] = buildings_by_id[placed["id"]]["symbol"]
+        data = buildings_by_id[placed["id"]]
+        max_hp = data.get("hp", placed["hp"])
+        couleur = get_hp_color(placed["hp"], max_hp)
+        grid[placed["row"]][placed["col"]] = f"{couleur}{data['symbol']}{donnees.COULEURS['reset']}"
+
     for monster in state["monsters"]:
         max_hp = monster.get("max_hp", monster["hp"])
         couleur = get_hp_color(monster["hp"], max_hp)
         grid[monster["row"]][monster["col"]] = f"{couleur}{monster['symbol']}{donnees.COULEURS['reset']}"
 
-def move_monsters(state, config):
-    """Every monster advances toward the wall, but stops next to it"""
-    stop_col = config["map"]["wall_column"] + 1  # first column right of the wall
+def move_monsters(state, config, buildings_by_id):
+    """Every monster advances toward the wall, stopping just before the wall or a blocking building"""
+    stop_col = config["map"]["wall_column"] + 1
     for monster in state["monsters"]:
-        monster["col"] = max(stop_col, monster["col"] - monster["displacement"])
+        target_col = max(stop_col, monster["col"] - monster["displacement"])
+        for placed in state["buildings"]:
+            data = buildings_by_id[placed["id"]]
+            if data["type"] != "trap" and placed["row"] == monster["row"]:
+                # Si le bâtiment est sur le trajet (à gauche du monstre)
+                if target_col <= placed["col"] < monster["col"]:
+                    # Le monstre s'arrête juste à droite du bâtiment (placed["col"] + 1)
+                    target_col = max(target_col, placed["col"] + 1)
+        monster["col"] = target_col
 
 def trigger_traps(state, monster, old_col, buildings_by_id):
     """Traps on the cells the monster just walked over, hit it, then disappear"""
@@ -74,6 +87,15 @@ def towers_shoot(state, buildings_by_id):
         if target is not None:
             take_damage(target, int(data["damage"]* placed["bonus"]))
 
+def monsters_attack_buildings(state, buildings_by_id):
+    """Monsters standing just in front (to the right) of a non-trap building attack it"""
+    for monster in state["monsters"]:
+        for placed in state["buildings"]:
+            data = buildings_by_id[placed["id"]]
+            if data["type"] != "trap" and placed["row"] == monster["row"] and placed["col"] + 1 == monster["col"]:
+                placed["hp"] -= monster["damage"]
+    state["buildings"] = [b for b in state["buildings"] if b["hp"] > 0]
+
 def monsters_attack_wall(state, config):
     """Monsters standing next to the wall hit it; returns the total damage dealt"""
     stop_col = config["map"]["wall_column"] + 1
@@ -100,14 +122,15 @@ def collect_dead(state):
     state["monsters"] = alive  # keep only the living ones
 
 def monsters_turn(state, grid, config, buildings_by_id):
-    """Execute one full turn: move, traps, towers shoot, remove the dead, wall attack, redraw"""
-    old_cols = [m["col"] for m in state["monsters"]]  # positions before moving
-    move_monsters(state, config)
+    """Execute one full turn: move, traps, towers shoot, remove the dead, wall & buildings attack, redraw"""
+    old_cols = [m["col"] for m in state["monsters"]]
+    move_monsters(state, config, buildings_by_id)
     for monster, old_col in zip(state["monsters"], old_cols):
         trigger_traps(state, monster, old_col, buildings_by_id)
     towers_shoot(state, buildings_by_id)
-    collect_dead(state)  # dead monsters do not attack
+    collect_dead(state)
     damage = monsters_attack_wall(state, config)
+    monsters_attack_buildings(state, buildings_by_id)  # <-- L'appel qui manquait
     redraw(state, grid, buildings_by_id)
     return damage
 

@@ -70,12 +70,11 @@ def main():
     clear()
     """Run the main menu and the game loop"""
     texte = (
-        f"{donnees.COULEURS['bleu']}An 967. Aux confins des terres connues, un seul village résiste encore et toujours à l'envahisseur."
+        f"An 967. Aux confins des terres connues, un seul village résiste encore et toujours à l'envahisseur."
         "\nAlors que le reste du royaume a succombé aux hordes de gobelins, d'orcs et de mages noirs,"
         "\nvos habitants tiennent bon derrière leur unique rempart. Ici, pas de potion magique, mais de l'huile de coude,"
         "\ndes mines d'or et de diamants, et des pompes à mana alimentant vos tours d'archers et de mages."
         "\nTant que le Mur tiendra, le village vivra. À vous de commander la défense.\n" \
-        f"{donnees.COULEURS['reset']}"
     )
 
     for lettre in texte:
@@ -96,13 +95,13 @@ def main():
             clear()
             resources = state["resources"]
             info = [
-                "Tour : " + str(state["turn"]),
-                "Mur : " + str(state["wall_hp"]),
-                "Seed : " + str(seed),
+                f"Tour : {state['turn']}",
+                f"Mur : {state['wall_hp']}",
+                f"Seed : {seed}",
                 "",
-                "Gold : " + str(resources["gold"]),
-                "Mana : " + str(resources["mana"]),
-                "Diamonds : " + str(resources["diamonds"]),
+                f"Gold : {resources['gold']}",
+                f"Mana : {resources['mana']}",
+                f"Diamonds : {resources['diamonds']}",
                 "",
                 "$ Gold Mine",
                 "* Diamond Mine",
@@ -110,8 +109,10 @@ def main():
                 "A Archer Tower",
                 "T Mage Tower",
                 "^ Trap",
-                "g Goblin  o Orc",
-                "m Dark Mage  e Elf",
+                "g Goblin  "
+                "o Orc",
+                "m Dark Mage  "
+                "e Elf",
                 "Capital = boss",
             ]
             map_game.display_map(grid, info)
