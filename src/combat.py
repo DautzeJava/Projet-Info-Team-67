@@ -116,16 +116,21 @@ def collect_dead(state):
     state["monsters"] = alive  # keep only the living ones
 
 def monsters_turn(state, grid, config, buildings_by_id):
-    old_cols = [m["col"] for m in state["monsters"]]
+    """Run one full monster and defense phase, then refresh the map."""
+    # 1. Déplacement des monstres et déclenchement des pièges traversés
+    previous_cols = [monster["col"] for monster in state["monsters"]]
     move_monsters(state, config, buildings_by_id)
-    for monster, old_col in zip(state["monsters"], old_cols):
+    for monster, old_col in zip(state["monsters"], previous_cols):
         trigger_traps(state, monster, old_col, buildings_by_id)
+    # 2. Riposte des tours puis retrait des monstres vaincus (et distribution des gains)
     towers_shoot(state, buildings_by_id)
     collect_dead(state)
-    damage = monsters_attack_wall(state, config)
+    # 3. Attaques des monstres survivants sur le mur et les bâtiments
+    wall_damage = monsters_attack_wall(state, config)
     monsters_attack_buildings(state, buildings_by_id)
+    # 4. Mise à jour visuelle de la carte
     redraw(state, grid, buildings_by_id)
-    return damage
+    return wall_damage
 
 def get_hp_color(hp, max_hp):
     if max_hp <= 0 or hp <= 0:

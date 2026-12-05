@@ -99,6 +99,7 @@ def upgrade_building(state, config, data, placed):
         state["resources"][data["price_resource"]] -= cost
         placed["level"] += 1
         placed["bonus"] *= config["upgrade"]["bonus_multiplier"]
+        placed["hp"] = int(placed["hp"] * config["upgrade"]["hp_multiplier"])
         print(data["name"], "is now level", placed["level"], "- Cost :", cost)
 
 def sell_building(state, grid, config, data, placed):
