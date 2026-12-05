@@ -28,17 +28,22 @@ def spawn_wave(state, config, events, m_by_id, turn, rng=random):
         spawn_monsters_of_wave(state, config, m_by_id, ids, rng, multiplier)
 
 def apply_random_events(state, events, rng=random):
-    """Each random event happens with its own probability; returns the messages to show"""
+    """At most one random event per turn; returns the messages to show."""
     messages = []
+    r = rng.random()
+    cumul = 0.0
+
     for ev in events["random_events"]:
-        if rng.random() < ev["probability"]:  # did it happen?
+        cumul += ev["probability"]
+        if r < cumul:
             if ev["type"] == "gain":
                 state["resources"][ev["resource"]] += ev["amount"]
-            elif ev["type"] == "loss":  # never go below zero
+            elif ev["type"] == "loss":
                 state["resources"][ev["resource"]] = max(0, state["resources"][ev["resource"]] - ev["amount"])
             elif ev["type"] == "damage_wall":
                 state["wall_hp"] -= ev["amount"]
-            messages.append(ev["name"] + ": " + ev["description"])
+            messages.append(f"{ev['name']}: {ev['description']}")
+            break
     return messages
 
 def compute_score(state, config):

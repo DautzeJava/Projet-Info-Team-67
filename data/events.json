@@ -41,7 +41,7 @@
     {
       "id": "gold_rush",
       "name": "Gold Rush",
-      "probability": 0.1,
+      "probability": 0.08,
       "type": "gain",
       "resource": "gold",
       "amount": 50,
@@ -50,7 +50,7 @@
     {
       "id": "mana_surge",
       "name": "Mana Surge",
-      "probability": 0.08,
+      "probability": 0.05,
       "type": "gain",
       "resource": "mana",
       "amount": 30,
@@ -77,10 +77,10 @@
     {
       "id": "earthquake",
       "name": "Earthquake",
-      "probability": 0.05,
+      "probability": 0.02,
       "type": "damage_wall",
       "resource": "none",
-      "amount": 40,
+      "amount": 20,
       "description": "The wall loses HP."
     }
   ],

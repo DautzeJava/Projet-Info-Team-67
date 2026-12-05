@@ -11,8 +11,8 @@
     "condition": "wall_hp_zero"
   },
   "start_resources": {
-    "gold": 200,
-    "mana": 50,
+    "gold": 100,
+    "mana": 20,
     "diamonds": 5
   },
   "income_per_turn": {
