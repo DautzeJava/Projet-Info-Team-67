@@ -70,16 +70,16 @@ def main():
     clear()
     """Run the main menu and the game loop"""
     texte = (
-        f"An 967. Aux confins des terres connues, un seul village résiste encore et toujours à l'envahisseur."
+        f"{donnees.COULEURS['bleu']}An 967. Aux confins des terres connues, un seul village résiste encore et toujours à l'envahisseur."
         "\nAlors que le reste du royaume a succombé aux hordes de gobelins, d'orcs et de mages noirs,"
         "\nvos habitants tiennent bon derrière leur unique rempart. Ici, pas de potion magique, mais de l'huile de coude,"
         "\ndes mines d'or et de diamants, et des pompes à mana alimentant vos tours d'archers et de mages."
-        "\nTant que le Mur tiendra, le village vivra. À vous de commander la défense.\n" \
+        f"\nTant que le Mur tiendra, le village vivra. À vous de commander la défense.\n{donnees.COULEURS['reset']}" \
     )
 
     for lettre in texte:
         print(lettre, end="", flush=True)
-        time.sleep(0.00)
+        time.sleep(0.03)  # Adjust the speed of the text display here
     time.sleep(2)
 
     input("Entrez quelque chose pour continuer :")

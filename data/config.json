@@ -22,7 +22,8 @@
   },
   "upgrade": {
     "cost_multiplier": 1.5,
-    "bonus_multiplier": 1.5
+    "bonus_multiplier": 1.5,
+    "hp_multiplier": 1.2
   },
   "sell_refund_ratio": 0.5,
   "menu": [

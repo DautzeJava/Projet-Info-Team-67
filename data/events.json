@@ -44,7 +44,7 @@
       "probability": 0.08,
       "type": "gain",
       "resource": "gold",
-      "amount": 50,
+      "amount": 45,
       "description": "Merchants bring extra gold."
     },
     {
@@ -53,7 +53,7 @@
       "probability": 0.05,
       "type": "gain",
       "resource": "mana",
-      "amount": 30,
+      "amount": 20,
       "description": "A magic wave fills your mana."
     },
     {
@@ -71,7 +71,7 @@
       "probability": 0.06,
       "type": "loss",
       "resource": "gold",
-      "amount": 40,
+      "amount": 35,
       "description": "A sickness costs you gold."
     },
     {

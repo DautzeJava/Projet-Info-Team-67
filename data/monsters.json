@@ -9,7 +9,7 @@
      "displacement": 2, 
      "damage": 4, 
      "special": "fast",
-     "reward": {"gold": 10, "mana": 0, "diamonds": 0}
+     "reward": {"gold": 8, "mana": 0, "diamonds": 0}
     },
     {"id": "goblin_boss", 
     "name": "Goblin King", 
@@ -20,7 +20,7 @@
      "displacement": 2, 
      "damage": 15, 
      "special": "fast",
-     "reward": {"gold": 100, "mana": 10, "diamonds": 1}
+     "reward": {"gold": 80, "mana": 10, "diamonds": 1}
     },
 
     {"id": "orc", 
@@ -32,7 +32,7 @@
      "displacement": 1, 
      "damage": 15, 
      "special": "tank",
-     "reward": {"gold": 30, "mana": 5, "diamonds": 0}
+     "reward": {"gold": 25, "mana": 5, "diamonds": 0}
     },
     {"id": "orc_boss", 
     "name": "Orc Warlord", 
@@ -55,7 +55,7 @@
      "displacement": 1, 
      "damage": 12, 
      "special": "ranged",
-     "reward": {"gold": 25, "mana": 15, "diamonds": 0}
+     "reward": {"gold": 20, "mana": 10, "diamonds": 0}
     },
     {"id": "dark_mage_boss", 
     "name": "Archmage", 
@@ -66,7 +66,7 @@
      "displacement": 1, 
      "damage": 35, 
      "special": "ranged",
-     "reward": {"gold": 180, "mana": 60, "diamonds": 2}
+     "reward": {"gold": 180, "mana": 50, "diamonds": 2}
     },
 
     {"id": "elf", 
