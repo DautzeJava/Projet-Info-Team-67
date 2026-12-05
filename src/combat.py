@@ -128,14 +128,12 @@ def monsters_turn(state, grid, config, buildings_by_id):
     return damage
 
 def get_hp_color(hp, max_hp):
-    if max_hp <= 0:
+    if max_hp <= 0 or hp <= 0:
         return donnees.COULEURS["rouge"]
-    ratio = max(0.0, min(1.0, hp / max_hp))
-    # Dégradé fluide RGB : à 100% -> (0, 255, 0) vert | à 50% -> (255, 255, 0) jaune | à 0% -> (255, 0, 0) rouge
+
+    ratio = hp / max_hp
     if ratio > 0.5:
-        r = int(255 * (1 - ratio) * 2)
-        g = 255
-    else:
-        r = 255
-        g = int(255 * ratio * 2)
-    return f"\033[38;2;{r};{g};0m"
+        return donnees.COULEURS["vert"]
+    if ratio > 0.2:
+        return donnees.COULEURS["jaune"]
+    return donnees.COULEURS["rouge"]
