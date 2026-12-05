@@ -26,4 +26,5 @@ def display_map(grid, info=[]):
             print(lines[i] + spaces + info[i])
         else:
             print(lines[i])
+    print(" " * 12 + "VILLAGE ZONE" + " " * 12 + "|" + " " * 19 + "MONSTER ZONE")
 

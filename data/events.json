@@ -1,39 +1,39 @@
 {
   "waves": [
     {
-      "turn": 3,
+      "turn": 2,
       "monsters": {"goblin": 3}
     },
     {
-      "turn": 8,
+      "turn": 4,
       "monsters": {"goblin": 3,"orc": 1}
     },
     {
-      "turn": 15,
+      "turn": 7,
       "monsters": {"goblin": 3,"goblin_boss": 1}
     },
     {
-      "turn": 20,
+      "turn": 10,
       "monsters": {"orc": 2,"dark_mage": 2}
     },
     {
-      "turn": 25,
+      "turn": 13,
       "monsters": {"orc": 2,"orc_boss": 1}
     },
     {
-      "turn": 30,
+      "turn": 16,
       "monsters": {"elf": 3,"dark_mage": 2}
     },
     {
-      "turn": 35,
+      "turn": 19,
       "monsters": {"dark_mage": 2,"dark_mage_boss": 1}
     },
     {
-      "turn": 42,
+      "turn": 22,
       "monsters": {"orc": 3,"elf": 3,"goblin": 3}
     },
     {
-      "turn": 50,
+      "turn": 25,
       "monsters": {"elf": 2,"elf_boss": 1}
     }
   ],
@@ -85,8 +85,8 @@
     }
   ],
 "endless_waves":{
-      "start_turn": 55,
-      "interval": 5,
+      "start_turn": 28,
+      "interval": 3,
       "base_count": 4,
       "extra_monster_per_wave": 1,
       "monster_pool":[

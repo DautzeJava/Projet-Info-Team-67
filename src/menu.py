@@ -69,7 +69,7 @@ def menu_in_game(game_running, clear):
             pass
         elif choix == 4:
             print(f"\n vous passez au prochaine tour (tour [a modif])")
-            time.sleep(1)
+            time.sleep(0.5)
         elif choix == 5:
             pass
         elif choix == 6:
