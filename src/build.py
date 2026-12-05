@@ -106,7 +106,7 @@ def sell_building(state, grid, config, data, placed):
     refund = int(data["price"] * config["sell_refund_ratio"])
     state["resources"][data["price_resource"]] += refund
     state["buildings"].remove(placed)
-    if data["symbol"] in grid[placed["row"]][placed["col"]]:  # <-- in au lieu de ==
+    if data["symbol"] in grid[placed["row"]][placed["col"]]:
         grid[placed["row"]][placed["col"]] = "."
     print(data["name"], "sold for", refund, data["price_resource"] + ".")
 

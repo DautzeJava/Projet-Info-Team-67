@@ -1,7 +1,6 @@
 import donnees
 
 def spawn_monster(state, config, data, row, hp_multiplier=1):
-    """Create a monster at the right edge of the map and add it to the game"""
     monster = {
         "id": data["id"],  # id from monsters.json
         "name": data["name"],  # display name
@@ -20,11 +19,9 @@ def spawn_monster(state, config, data, row, hp_multiplier=1):
     return monster
 
 def take_damage(monster, damage):  # a monster loses health
-    """Remove health points from a monster. If it dies, its hp becomes 0."""
     monster["hp"] -= damage
 
 def redraw(state, grid, buildings_by_id):
-    """Rebuild the whole map from the state: empty cells, then buildings, then monsters"""
     for r in range(len(grid)):
         for c in range(len(grid[r])):
             if grid[r][c] != "|": 
@@ -45,7 +42,6 @@ def redraw(state, grid, buildings_by_id):
         grid[monster["row"]][monster["col"]] = f"{couleur}{monster['symbol']}{donnees.COULEURS['reset']}"
 
 def move_monsters(state, config, buildings_by_id):
-    """Every monster advances toward the wall, stopping just before the wall or a blocking building"""
     stop_col = config["map"]["wall_column"] + 1
     for monster in state["monsters"]:
         target_col = max(stop_col, monster["col"] - monster["displacement"])
@@ -59,7 +55,6 @@ def move_monsters(state, config, buildings_by_id):
         monster["col"] = target_col
 
 def trigger_traps(state, monster, old_col, buildings_by_id):
-    """Traps on the cells the monster just walked over, hit it, then disappear"""
     if monster["special"] == "ignores_traps":  # elves ignore traps
         return
     used = []  # traps that were triggered
@@ -73,7 +68,6 @@ def trigger_traps(state, monster, old_col, buildings_by_id):
         state["buildings"].remove(placed)
 
 def towers_shoot(state, buildings_by_id):
-    """Every defense building shoots the closest monster inside its range"""
     for placed in state["buildings"]:
         data = buildings_by_id[placed["id"]]
         if data["type"] != "defense":  # only towers shoot
@@ -91,7 +85,6 @@ def towers_shoot(state, buildings_by_id):
             take_damage(target, int(data["damage"]* placed["bonus"]))
 
 def monsters_attack_buildings(state, buildings_by_id):
-    """Monsters standing just in front (to the right) of a non-trap building attack it"""
     for monster in state["monsters"]:
         for placed in state["buildings"]:
             data = buildings_by_id[placed["id"]]
@@ -100,7 +93,6 @@ def monsters_attack_buildings(state, buildings_by_id):
     state["buildings"] = [b for b in state["buildings"] if b["hp"] > 0]
 
 def monsters_attack_wall(state, config):
-    """Monsters standing next to the wall hit it; returns the total damage dealt"""
     stop_col = config["map"]["wall_column"] + 1
     total = 0
     for monster in state["monsters"]:
@@ -110,7 +102,6 @@ def monsters_attack_wall(state, config):
     return total
 
 def collect_dead(state):
-    """Remove dead monsters, give their rewards and count the kills"""
     alive = []  # monsters that survive
     for monster in state["monsters"]:
         if monster["hp"] <= 0:  # dead
@@ -125,7 +116,6 @@ def collect_dead(state):
     state["monsters"] = alive  # keep only the living ones
 
 def monsters_turn(state, grid, config, buildings_by_id):
-    """Execute one full turn: move, traps, towers shoot, remove the dead, wall & buildings attack, redraw"""
     move_monsters(state, config, buildings_by_id)
     old_cols = [m["col"] for m in state["monsters"]]
     for monster, old_col in zip(state["monsters"], old_cols):
@@ -138,7 +128,6 @@ def monsters_turn(state, grid, config, buildings_by_id):
     return damage
 
 def get_hp_color(hp, max_hp):
-    """Retourne un code couleur ANSI dégradé du vert (100% PV) au rouge (0% PV)."""
     if max_hp <= 0:
         return donnees.COULEURS["rouge"]
     ratio = max(0.0, min(1.0, hp / max_hp))
