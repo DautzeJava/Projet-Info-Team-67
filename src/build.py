@@ -1,3 +1,6 @@
+import donnees
+import combat
+
 def zone_of(column, config):  # which zone a column belongs to
     """Return the zone of a column: 'village', 'wall_column' or 'monster_zone'"""
     if column <= config["map"]["village_last_column"]:  # left side of the map
@@ -16,9 +19,8 @@ def count_built(state, building_id):  # how many of this building already exist
 
 def place_building(state, grid, config, data, row, col):
     """Try to place a building on the map. Return (True, message) if built, or (False, reason) if refused."""
-    # returns (True, message) if built, or (False, reason) if refused
     if row < 0 or row >= len(grid) or col < 0 or col >= len(grid[0]):
-        return False, "Position outside the map."  # row/col must exist on the map
+        return False, "Position outside the map."
     if zone_of(col, config) != data["zone"]:
         return False, "This building must be placed in: " + data["zone"] + "."
     if grid[row][col] != ".":
@@ -28,11 +30,19 @@ def place_building(state, grid, config, data, row, col):
     resource = data["price_resource"]
     if state["resources"][resource] < data["price"]:
         return False, "Not enough " + resource + "."
-    state["resources"][resource] -= data["price"]  # pay
+    
+    state["resources"][resource] -= data["price"]
     state["buildings"].append(
-        {"id": data["id"], "level": 1,"bonus":1, "hp": data["hp"], "row": row, "col": col}
-    )  # remember the building (with its position)
-    grid[row][col] = data["symbol"]  # show it on the map
+        {"id": data["id"], "level": 1, "bonus": 1, "hp": data["hp"], "row": row, "col": col}
+    )
+
+    # Colorer uniquement les tours de défense dès leur spawn
+    if data["type"] == "defense":
+        couleur = combat.get_hp_color(data["hp"], data["hp"])
+        grid[row][col] = f"{couleur}{data['symbol']}{donnees.COULEURS['reset']}"
+    else:
+        grid[row][col] = data["symbol"]
+
     return True, data["name"] + " built."
 
 def choose_building(b_by_id):
@@ -68,7 +78,7 @@ def build_menu(state, grid, config, b_by_id, columns):
     else:
         row, col = position
         result = place_building(state, grid, config, data, row, col)
-        print(result[1])
+        print(f"{result[1]}")
     input("Press Enter...")
 
 def find_building(state, row, col):
@@ -89,6 +99,7 @@ def upgrade_building(state, config, data, placed):
         state["resources"][data["price_resource"]] -= cost
         placed["level"] += 1
         placed["bonus"] *= config["upgrade"]["bonus_multiplier"]
+        placed["hp"] = int(placed["hp"] * config["upgrade"]["hp_multiplier"])
         print(data["name"], "is now level", placed["level"], "- Cost :", cost)
 
 def sell_building(state, grid, config, data, placed):
@@ -96,7 +107,7 @@ def sell_building(state, grid, config, data, placed):
     refund = int(data["price"] * config["sell_refund_ratio"])
     state["resources"][data["price_resource"]] += refund
     state["buildings"].remove(placed)
-    if grid[placed["row"]][placed["col"]] == data["symbol"]:
+    if data["symbol"] in grid[placed["row"]][placed["col"]]:
         grid[placed["row"]][placed["col"]] = "."
     print(data["name"], "sold for", refund, data["price_resource"] + ".")
 

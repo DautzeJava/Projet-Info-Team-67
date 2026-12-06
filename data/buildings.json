@@ -7,9 +7,9 @@
       "symbol": "$",
       "type": "production",
       "zone": "village",
-      "price": 10,
+      "price": 20,
       "price_resource": "gold",
-      "production": {"gold": 5},
+      "production": {"gold": 2},
       "consumption": {},
       "max_count": 10,
       "max_level": 10,
@@ -22,9 +22,9 @@
       "symbol": "*",
       "type": "production",
       "zone": "village",
-      "price": 10,
+      "price": 30,
       "price_resource": "gold",
-      "production": {"diamonds": 5},
+      "production": {"diamonds": 1},
       "consumption": {},
       "max_count": 10,
       "max_level": 10,
@@ -39,7 +39,7 @@
       "zone": "village",
       "price": 10,
       "price_resource": "gold",
-      "production": {"mana": 5},
+      "production": {"mana": 2},
       "consumption": {},
       "max_count": 10,
       "max_level": 10,
@@ -52,7 +52,7 @@
       "symbol": "A",
       "type": "defense",
       "zone": "monster_zone",
-      "price": 10,
+      "price": 25,
       "price_resource": "gold",
       "production": {},
       "consumption": {},
@@ -60,7 +60,7 @@
       "max_level": 10,
       "requires": {},
       "damage": 8,
-      "range": 5,
+      "range": 4,
       "hp": 10
     },
     {
@@ -69,7 +69,7 @@
       "symbol": "^",
       "type": "trap",
       "zone": "monster_zone",
-      "price": 2,
+      "price": 8,
       "price_resource": "diamonds",
       "production": {},
       "consumption": {},
@@ -77,7 +77,7 @@
       "max_level": 10,
       "requires": {},
       "hp": 1,
-      "damage": 20
+      "damage": 15
     },
     {
       "id": "mage_tower",
@@ -85,7 +85,7 @@
       "symbol": "T",
       "type": "defense",
       "zone": "monster_zone",
-      "price": 30,
+      "price": 50,
       "price_resource": "mana",
       "production": {},
       "consumption": {},
@@ -93,8 +93,8 @@
       "max_level": 10,
       "requires": {},
       "hp": 10,
-      "damage": 20,
-      "range": 6
+      "damage": 16,
+      "range": 4
     }
   ]
 }
