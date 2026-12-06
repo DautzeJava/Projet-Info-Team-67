@@ -133,12 +133,12 @@ def monsters_turn(state, grid, config, buildings_by_id):
     return wall_damage
 
 def get_hp_color(hp, max_hp):
-    if max_hp <= 0 or hp <= 0:
+    if max_hp <= 0 or hp <= 0.1:
         return donnees.COULEURS["rouge"]
 
     ratio = hp / max_hp
-    if ratio > 0.5:
+    if ratio > 0.6:
         return donnees.COULEURS["vert"]
-    if ratio > 0.2:
+    if ratio > 0.3:
         return donnees.COULEURS["jaune"]
     return donnees.COULEURS["rouge"]
