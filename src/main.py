@@ -79,7 +79,7 @@ def main():
 
     for lettre in texte:
         print(lettre, end="", flush=True)
-        time.sleep(0.03)  # Adjust the speed of the text display here
+        time.sleep(0.03)  # Vitesse d'affichage des lettres
     time.sleep(2)
 
     input("Entrez quelque chose pour continuer :")

@@ -2,7 +2,7 @@ import random  # for random rows and random events
 import combat  # monsters, traps and towers
 import game_state  # state of the game
 
-def spawn_monsters_of_wave(state, config, m_by_id, monster_ids, rng, hp_multiplier=1):
+def spawn_monsters_of_wave(state, config, m_by_id, monster_ids, rng, hp_multiplier=1.00):
     """Create one monster for every id in the list, each on a random row"""
     for monster_id in monster_ids:
         row = rng.randint(0, config["map"]["height"] - 1)  # random row
@@ -18,7 +18,7 @@ def spawn_wave(state, config, events, m_by_id, turn, rng=random):
             spawn_monsters_of_wave(state, config, m_by_id, ids, rng)
     endless = events["endless_waves"]  # waves that never end
     if turn >= endless["start_turn"] and (turn - endless["start_turn"]) % endless["interval"] == 0:
-        number = (turn - endless["start_turn"]) // endless["interval"] + 1  # 1, 2, 3...
+        number = int(((turn - endless["start_turn"]) // endless["interval"] + 1) * 2)  # 1, 2, 3...
         count = endless["base_count"] + endless["extra_monster_per_wave"] * (number - 1)
         multiplier = endless["hp_multiplier_per_wave"] ** number  # monsters get stronger
         ids = []

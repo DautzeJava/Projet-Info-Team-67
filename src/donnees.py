@@ -33,8 +33,7 @@ def load_all():
 
 # ... (garder load_json et load_all existants)
 
-def save_game(state, seed):
-    """Sauvegarde l'état de la partie et la seed dans un fichier JSON."""
+def save_game(state, seed): #Sauvegarde la seed et l'état du jeu dans un fichier JSON
     data = {
         "seed": seed,
         "state": state
@@ -43,16 +42,14 @@ def save_game(state, seed):
         json.dump(data, f, indent=4)
 
 def load_save():
-    """Charge la sauvegarde si elle existe, sinon retourne None."""
-    if not os.path.exists(SAVE_PATH):
+    if not os.path.exists(SAVE_PATH): #Vérifie si le fichier de sauvegarde existe
         return None
     with open(SAVE_PATH, "r", encoding="utf-8") as f:
         content = f.read().strip()
-        if not content:
+        if not content: #Vérifie que la save n'est pas vide
             return None
         return json.loads(content)
 
-def delete_save():
-    """Supprime la sauvegarde (utile lors d'un Game Over)."""
+def delete_save(): #supprime la save
     if os.path.exists(SAVE_PATH):
         os.remove(SAVE_PATH)

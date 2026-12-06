@@ -1,0 +1,16 @@
+{
+    "seed": "1",
+    "state": {
+        "wall_hp": 300,
+        "resources": {
+            "gold": 100,
+            "mana": 20,
+            "diamonds": 5
+        },
+        "turn": 1,
+        "buildings": [],
+        "monsters": [],
+        "kills": 0,
+        "boss_kills": 0
+    }
+}
