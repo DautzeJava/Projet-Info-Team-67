@@ -90,8 +90,13 @@ def main():
         game_running, grid, game, state, b_by_id, m_by_id, seed = menu.menu_init(
             initialize_game, clear, game_running
         )
-
+        
         while not game_state.is_game_over(state):
+
+            if state["turn"]>=50:
+                print("Victoire ! Vous avez survécu à 50 tours ! Score :", turns.compute_score(state, game["config"]), "| Seed :", seed)
+                input("Appuyez sur Entrée pour continuer...")
+                return
             clear()
             resources = state["resources"]
             info = [

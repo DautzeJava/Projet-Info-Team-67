@@ -21,7 +21,9 @@ def spawn_wave(state, config, events, m_by_id, turn, rng=random):
         number = (turn - endless["start_turn"]) // endless["interval"] + 1  # 1, 2, 3...
         count = endless["base_count"] + endless["extra_monster_per_wave"] * (number - 1)
         multiplier = endless["hp_multiplier_per_wave"] ** number  # monsters get stronger
-        ids = [rng.choice(endless["monster_pool"]) for _ in range(count)]  # random monsters
+        ids = []
+        for i in range(count):
+            ids.append(rng.choice(endless["monster_pool"]))
         if number % endless["boss_every_n_waves"] == 0:  # every n waves a boss comes too
             boss_index = (number // endless["boss_every_n_waves"] - 1) % len(endless["boss_pool"])
             ids.append(endless["boss_pool"][boss_index])
