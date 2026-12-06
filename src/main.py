@@ -93,10 +93,10 @@ def main():
         
         while not game_state.is_game_over(state):
 
-            if state["turn"]>=50:
+            if state["turn"] == 50:
                 print("Victoire ! Vous avez survécu à 50 tours ! Score :", turns.compute_score(state, game["config"]), "| Seed :", seed)
                 input("Appuyez sur Entrée pour continuer...")
-                return
+                continue
             clear()
             resources = state["resources"]
             info = [

@@ -39,7 +39,7 @@ def menu_init(initialize_game, clear, game_running=False):
             clear()
             exit()
         else:
-            print("\nOption invalide : choisissez entre 1 et 4.")
+            print("\nOption invalide : choisissez entre 1 et 5.")
             time.sleep(1)
 
 
